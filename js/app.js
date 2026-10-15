@@ -3,6 +3,7 @@
 const monthConfigs = [
   {
     prefix: "b",
+    year: 2026,
     title: "Gegužė",
     clearTitle: "Gegužės",
     monthIndex: 4,
@@ -14,6 +15,7 @@ const monthConfigs = [
   },
   {
     prefix: "c",
+    year: 2026,
     title: "Birželis",
     clearTitle: "Birželio",
     monthIndex: 5,
@@ -23,6 +25,7 @@ const monthConfigs = [
   },
   {
     prefix: "d",
+    year: 2026,
     title: "Liepa",
     clearTitle: "Liepos",
     monthIndex: 6,
@@ -34,6 +37,7 @@ const monthConfigs = [
   },
   {
     prefix: "e",
+    year: 2026,
     title: "Rugpjūtis",
     clearTitle: "Rugpjūčio",
     monthIndex: 7,
@@ -45,6 +49,7 @@ const monthConfigs = [
   },
   {
     prefix: "f",
+    year: 2026,
     title: "Rugsėjis",
     clearTitle: "Rugsėjo",
     monthIndex: 8,
@@ -54,6 +59,7 @@ const monthConfigs = [
   },
   {
     prefix: "g",
+    year: 2026,
     title: "Spalis",
     clearTitle: "Spalio",
     monthIndex: 9,
@@ -66,20 +72,144 @@ const monthConfigs = [
   },
   {
     prefix: "h",
+    year: 2026,
     title: "Lapkritis",
     clearTitle: "Lapkričio",
     monthIndex: 10,
     days: 30,
     offset: 6,
-    workDays: [],
+    workDays: [
+      3, 4, 5, 6, 9, 10, 13, 14, 15, 16, 19, 20, 23, 24, 25, 26, 28, 29,
+    ],
   },
   {
     prefix: "i",
+    year: 2026,
     title: "Gruodis",
     clearTitle: "Gruodžio",
     monthIndex: 11,
     days: 31,
     offset: 1,
+    workDays: [],
+  },
+  {
+    prefix: "j",
+    year: 2027,
+    title: "Sausis",
+    clearTitle: "Sausio",
+    monthIndex: 0,
+    days: 31,
+    offset: 4,
+    workDays: [],
+  },
+  {
+    prefix: "k",
+    year: 2027,
+    title: "Vasaris",
+    clearTitle: "Vasario",
+    monthIndex: 1,
+    days: 28,
+    offset: 0,
+    workDays: [],
+  },
+  {
+    prefix: "l",
+    year: 2027,
+    title: "Kovas",
+    clearTitle: "Kovo",
+    monthIndex: 2,
+    days: 31,
+    offset: 0,
+    workDays: [],
+  },
+  {
+    prefix: "m",
+    year: 2027,
+    title: "Balandis",
+    clearTitle: "Balandžio",
+    monthIndex: 3,
+    days: 30,
+    offset: 3,
+    workDays: [],
+  },
+  {
+    prefix: "n",
+    year: 2027,
+    title: "Gegužė",
+    clearTitle: "Gegužės",
+    monthIndex: 4,
+    days: 31,
+    offset: 5,
+    workDays: [],
+  },
+  {
+    prefix: "o",
+    year: 2027,
+    title: "Birželis",
+    clearTitle: "Birželio",
+    monthIndex: 5,
+    days: 30,
+    offset: 1,
+    workDays: [],
+  },
+  {
+    prefix: "p",
+    year: 2027,
+    title: "Liepa",
+    clearTitle: "Liepos",
+    monthIndex: 6,
+    days: 31,
+    offset: 3,
+    workDays: [],
+  },
+  {
+    prefix: "q",
+    year: 2027,
+    title: "Rugpjūtis",
+    clearTitle: "Rugpjūčio",
+    monthIndex: 7,
+    days: 31,
+    offset: 6,
+    workDays: [],
+  },
+  {
+    prefix: "r",
+    year: 2027,
+    title: "Rugsėjis",
+    clearTitle: "Rugsėjo",
+    monthIndex: 8,
+    days: 30,
+    offset: 2,
+    workDays: [],
+  },
+  {
+    prefix: "s",
+    year: 2027,
+    title: "Spalis",
+    clearTitle: "Spalio",
+    monthIndex: 9,
+    days: 31,
+    offset: 4,
+    workDays: [],
+  },
+  {
+    prefix: "t",
+    year: 2027,
+    title: "Lapkritis",
+    clearTitle: "Lapkričio",
+    monthIndex: 10,
+    days: 30,
+    offset: 0,
+    workDays: [],
+  },
+  {
+    prefix: "u",
+    year: 2027,
+    title: "Gruodis",
+    clearTitle: "Gruodžio",
+    monthIndex: 11,
+    days: 31,
+    offset: 2,
     workDays: [],
   },
 ];
@@ -134,9 +264,11 @@ function getVisibleMonthConfigs() {
 }
 
 function focusCurrentMonth() {
-  const currentMonth = new Date().getMonth();
+  const today = new Date();
   const currentMonthConfig = monthConfigs.find(
-    (config) => config.monthIndex === currentMonth,
+    (config) =>
+      config.year === today.getFullYear() &&
+      config.monthIndex === today.getMonth(),
   );
 
   if (!currentMonthConfig) {
@@ -254,7 +386,9 @@ function applyWorkDayStyling() {
 function highlightToday() {
   const today = new Date();
   const monthConfig = monthConfigs.find(
-    (config) => config.monthIndex === today.getMonth(),
+    (config) =>
+      config.year === today.getFullYear() &&
+      config.monthIndex === today.getMonth(),
   );
 
   if (!monthConfig) {
