@@ -90,7 +90,9 @@ const monthConfigs = [
     monthIndex: 11,
     days: 31,
     offset: 1,
-    workDays: [],
+    workDays: [
+      2, 3, 4, 7, 8, 9, 12, 13, 14, 17, 18, 19, 20, 21, 26, 27, 28, 30, 31,
+    ],
   },
   {
     prefix: "j",
