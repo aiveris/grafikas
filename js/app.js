@@ -102,7 +102,7 @@ const monthConfigs = [
     monthIndex: 0,
     days: 31,
     offset: 4,
-    workDays: [],
+    workDays: [2, 3, 13, 14, 16, 17, 20, 21, 24, 25, 27, 28, 30, 31],
   },
   {
     prefix: "k",
